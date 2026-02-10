@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#ff6b35">
+    <title>Problem Intelligence — Discover Startup-Worthy Problems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <a class="logo" href="#">
+                <div class="logo-icon">Pi</div>
+                <div class="logo-text">
+                    <span class="logo-title">Problem Intelligence</span>
+                    <span class="logo-sub">by StartupCorners</span>
+                </div>
+            </a>
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#ideas" class="nav-link">Problems</a>
+                <a href="#analytics" class="nav-link">Analytics</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-eyebrow">Evidence-Based Problem Discovery</div>
+                <h1 class="hero-title">Find the problems<br><em>worth solving</em></h1>
+                <p class="hero-desc">Real pain points from real communities — validated with evidence, TAM analysis, and willingness-to-pay signals. Build what people actually need.</p>
+                <div class="hero-stats-row">
+                    <div class="hero-stat">
+                        <div class="hero-stat-num" id="totalIdeas">0</div>
+                        <div class="hero-stat-label">Problems</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num" id="totalCountries">0</div>
+                        <div class="hero-stat-label">Countries</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-num" id="totalIndustries">0</div>
+                        <div class="hero-stat-label">Industries</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="hc-preview">
+                        <div class="hc-badge"><i class="fas fa-fire"></i> Trending</div>
+                        <div class="hc-title">Cross-border freelancer tax compliance</div>
+                        <div class="hc-text">Digital nomads struggle with multi-jurisdiction tax obligations…</div>
+                        <div class="hc-tags"><span class="hc-tag">fintech</span><span class="hc-tag">tax</span><span class="hc-tag">remote-work</span></div>
+                    </div>
+                    <div class="hc-preview">
+                        <div class="hc-badge"><i class="fas fa-fire"></i> Trending</div>
+                        <div class="hc-title">Local food delivery for rural areas</div>
+                        <div class="hc-text">Small-town restaurants lack affordable delivery…</div>
+                    </div>
+                    <div class="hc-preview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Toolbar -->
+<section class="toolbar" id="ideas">
+    <div class="container">
+        <div class="toolbar-top">
+            <div class="filter-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search problems, countries, industries…">
+            </div>
+            <div class="filter-wrap">
+                <select id="regionFilter"><option value="">All Regions</option></select>
+            </div>
+            <div class="filter-wrap">
+                <select id="industryFilter"><option value="">All Industries</option></select>
+            </div>
+            <div class="filter-wrap">
+                <select id="costFilter">
+                    <option value="">Any Budget</option>
+                    <option value="30000">Under $30k</option>
+                    <option value="40000">Under $40k</option>
+                    <option value="50000">Under $50k</option>
+                    <option value="60000">Under $60k</option>
+                </select>
+            </div>
+            <div class="filter-wrap">
+                <select id="noCodeFilter">
+                    <option value="">No-Code?</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+            <button class="filter-reset-btn" id="resetFilters"><i class="fas fa-redo"></i> Reset</button>
+        </div>
+        <div class="toolbar-bottom">
+            <div class="view-tabs">
+                <button class="view-tab active" data-tab="all"><i class="fas fa-th-large"></i> All</button>
+                <button class="view-tab" data-tab="shortlist"><i class="fas fa-heart"></i> Shortlist <span class="tab-count" id="shortlistCount">0</span></button>
+            </div>
+            <div class="sort-group">
+                <span class="sort-label">Sort:</span>
+                <select class="sort-select" id="sortSelect">
+                    <option value="default">Default</option>
+                    <option value="tam-desc">TAM ↓</option>
+                    <option value="tam-asc">TAM ↑</option>
+                    <option value="confidence-desc">Validation ↓</option>
+                    <option value="confidence-asc">Validation ↑</option>
+                    <option value="cost-asc">Cost ↑</option>
+                    <option value="cost-desc">Cost ↓</option>
+                    <option value="mentions-desc">Mentions ↓</option>
+                </select>
+            </div>
+            <div class="compare-bar">
+                <button class="compare-toggle" id="compareToggle"><i class="fas fa-columns"></i> Compare <span class="count" id="compareCount">0</span></button>
+                <button class="compare-go" id="compareGo"><i class="fas fa-eye"></i> View Comparison</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Results -->
+<section class="results-section">
+    <div class="container">
+        <div class="results-header">
+            <h2 class="results-title">Validated Problems</h2>
+            <span class="results-count" id="resultsCount"></span>
+        </div>
+        <div class="ideas-grid" id="ideasGrid"></div>
+        <div class="loading-state" id="loadingSpinner"><i class="fas fa-spinner fa-spin"></i><p>Loading validated problems…</p></div>
+        <div class="empty-state" id="noResults" style="display:none;"><i class="fas fa-search"></i><p>No problems found matching your criteria</p><button class="btn-primary" id="clearFiltersBtn"><i class="fas fa-redo"></i> Clear Filters</button></div>
+        <div class="pagination" id="paginationControls" style="display:none;"></div>
+    </div>
+</section>
+
+<!-- Analytics -->
+<section class="analytics-section" id="analytics">
+    <div class="container">
+        <h2 class="results-title">Market Analytics</h2>
+        <div class="analytics-grid">
+            <div class="chart-card"><h4>By Region</h4><canvas id="regionChart"></canvas></div>
+            <div class="chart-card"><h4>By Industry</h4><canvas id="industryChart"></canvas></div>
+            <div class="chart-card"><h4>Budget Distribution</h4><canvas id="budgetChart"></canvas></div>
+            <div class="chart-card"><h4>No-Code Feasibility</h4><canvas id="noCodeChart"></canvas></div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+    <div class="container">
+        <h2 class="results-title">About This Platform</h2>
+        <div class="about-grid">
+            <div class="about-card"><div class="about-icon"><i class="fas fa-robot"></i></div><h4>Evidence-Based Discovery</h4><p>Extract actual pain points from real conversations with source citations, willingness-to-pay signals, and TAM sizing.</p></div>
+            <div class="about-card"><div class="about-icon"><i class="fas fa-chart-line"></i></div><h4>Market Validation Signals</h4><p>Rough TAM calculations, willingness-to-pay indicators, and evidence snippets showing demand patterns.</p></div>
+            <div class="about-card"><div class="about-icon"><i class="fas fa-rocket"></i></div><h4>MVP Feasibility Analysis</h4><p>Technical complexity, estimated build time, required skills, and go-to-market strategies.</p></div>
+        </div>
+        <div class="info-box">
+            <h4><i class="fas fa-info-circle"></i> Proof of Concept</h4>
+            <p>This is a static prototype. The actual AI-powered system requires:</p>
+            <ul>
+                <li>Web scraping infrastructure for LinkedIn, Reddit, Discord, Slack</li>
+                <li>AI/LLM API integration for problem identification</li>
+                <li>Data processing pipelines for cleaning and analysis</li>
+                <li>Authentication and API management</li>
+            </ul>
+            <p>Currently displaying <strong>sample data</strong> to showcase capabilities.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Detail Modal -->
+<div class="modal" id="ideaModal">
+    <div class="modal-content">
+        <button class="modal-close-btn" id="modalClose">&times;</button>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Compare Modal -->
+<div class="compare-modal" id="compareModal">
+    <div class="compare-content">
+        <button class="compare-close" id="compareClose">&times;</button>
+        <h2 class="compare-title">Side-by-Side Comparison</h2>
+        <div id="compareBody"></div>
+    </div>
+</div>
+
+<!-- Hover Preview -->
+<div class="hover-preview" id="hoverPreview">
+    <h4 id="hpTitle"></h4>
+    <p id="hpText"></p>
+    <div class="hp-meta" id="hpMeta"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Problem Intelligence. Proof of Concept.</p>
+        <div class="footer-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Mobile Bottom Nav -->
+<nav class="bottom-nav">
+    <div class="bottom-nav-items">
+        <a href="#home" class="bottom-nav-item active"><i class="fas fa-home"></i>Home</a>
+        <a href="#ideas" class="bottom-nav-item"><i class="fas fa-lightbulb"></i>Problems</a>
+        <a href="#analytics" class="bottom-nav-item"><i class="fas fa-chart-bar"></i>Analytics</a>
+        <a href="#about" class="bottom-nav-item"><i class="fas fa-info-circle"></i>About</a>
+    </div>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
